@@ -1,5 +1,3 @@
-
-
 # triton-skills
 
 Agent skills for writing optimized [Triton](https://triton-lang.org/) GPU kernels. Built for [Claude Code](https://claude.ai/code), generated with [Upskill](https://github.com/huggingface/upskill) and refined with verified patterns from production kernels.
@@ -29,16 +27,23 @@ Always-loaded fundamentals — `@triton.jit`, block tiling, masking, autotune, g
 
 ## Installation
 
-Copy the contents of the `skills/` directory into your `.claude/skills/` folder, or install via:
+From your project root, run this in Bash. It stops if you already have a `triton-kernels` skill in this project.
 
 ```bash
-# From your project root
-git clone https://github.com/anthony-maio/triton-skills.git .claude/skills/triton-skills
-mv .claude/skills/triton-skills/skills/* .claude/skills/triton-skills/
-rm -rf .claude/skills/triton-skills/skills
+(
+  set -e
+  src=$(mktemp -d)
+  trap 'rm -rf -- "$src"' EXIT
+  git clone --depth 1 https://github.com/anthony-maio/triton-skills.git "$src"
+  mkdir -p .claude/skills
+  mkdir .claude/skills/triton-kernels
+  cp "$src"/skills/*.md .claude/skills/triton-kernels/
+)
 ```
 
-Claude Code will automatically discover and load the skill.
+If you already have a checkout, copy its `skills/` folder to `.claude/skills/triton-kernels/` in your project. You should have `.claude/skills/triton-kernels/SKILL.md` with all nine reference files next to it.
+
+Start Claude Code in the project and type `/triton-kernels` to run the skill.
 
 ## How these were made
 
